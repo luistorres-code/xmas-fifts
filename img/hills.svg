@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 220" preserveAspectRatio="none">
+	<path d="M0 120 C 180 60 340 70 520 110 S 860 170 1040 100 S 1320 50 1440 90 V220 H0 Z" fill="#b9cdfa"/>
+	<path d="M0 160 C 220 120 420 130 640 160 S 1080 200 1260 150 S 1400 130 1440 140 V220 H0 Z" fill="#eaf1ff"/>
+	<path d="M0 160 C 220 120 420 130 640 160 S 1080 200 1260 150 S 1400 130 1440 140" fill="none" stroke="#1b1840" stroke-width="5" vector-effect="non-scaling-stroke"/>
+</svg>

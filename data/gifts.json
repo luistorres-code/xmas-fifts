@@ -1,0 +1,119 @@
+{
+	"settings": {
+		"title": "Santa Claus is coming...",
+		"countdownTo": "12-24",
+		"currency": "MXN"
+	},
+	"gifts": [
+		{
+			"id": "nintendo-switch",
+			"name": "Nintendo Switch 2",
+			"description": "Consola de videojuegos Nintendo Switch 2.",
+			"price": 10999.0,
+			"image": "https://i5-mx.walmartimages.com/samsmx/images/product-images/img_large/981036396l.jpg",
+			"link": "https://www.sams.com.mx/ip/consola-nintendo-switch-2-256-gb/981036396",
+			"otherPlaces": ["iShop", "Liverpool", "Sears", "Mercado Libre"],
+			"priority": true
+		},
+		{
+			"id": "pokemon-escarlata",
+			"name": "Pokémon Escarlata",
+			"description": "Videojuego Pokémon Escarlata para Nintendo Switch.",
+			"price": 929.0,
+			"image": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71Y+B+nTmhL._AC_SL1500_.jpg",
+			"link": "https://a.co/d/06tr5Hd0",
+			"otherPlaces": ["Gamers", "Liverpool", "Sears", "Mercado Libre"],
+			"priority": false
+		},
+		{
+			"id": "kindle",
+			"name": "Kindle Colorsoft",
+			"description": "Lector de libros electrónicos con luz frontal ajustable y pantalla a color.",
+			"price": 5499,
+			"image": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51G79OHdTyL._AC_SL1000_.jpg",
+			"link": "https://a.co/d/08BrF3wW",
+			"otherPlaces": ["MixUp", "Liverpool", "Sears"],
+			"priority": false
+		},
+		{
+			"id": "capsulas-nespresso",
+			"name": "Cápsulas de café Nespresso Vertuo",
+			"description": "Cápsulas de café Nespresso Vertuo. Mis favoritas son: Il Caffè, Diavolito, Melozio e Intenso.",
+			"price": 215,
+			"image": "https://m.media-amazon.com/images/I/61K9nWSTB6L.jpg",
+			"link": "https://www.nespresso.com/mx/es/order/capsules/vertuo",
+			"otherPlaces": ["Nespresso Satélite", "Palacio de Hierro"],
+			"priority": false
+		},
+		{
+			"id": "arrocera-cuckoo",
+			"name": "Arrocera Coreana",
+			"description": "Arrocera coreana Cuckoo con múltiples funciones y capacidad para varias porciones de arroz. Imagina siempre tener arroz perfectamente cocido sin esfuerzo.",
+			"price": 1809.84,
+			"image": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51EZMGufFvL._AC_SL1500_.jpg",
+			"link": "https://a.co/d/0aEr9gbt",
+			"otherPlaces": ["Liverpool", "Mercado Libre", "Amazon", "Palacio de Hierro"],
+			"priority": true
+		},
+		{
+			"id": "sudadera-calvin-klein",
+			"name": "Sudadera  de Calvin Klein",
+			"description": "Sudadera con capucha y bolsillo canguro de Calvin Klein.",
+			"price": 1574.37,
+			"image": "https://calvinkleinmx.vtexassets.com/arquivos/ids/691204/4LD225GUB1-4.jpg",
+			"link": "https://www.calvinklein.mx/sudadera-calvin-klein-monograma-texturizado-hombre-negro-4ld225g-ub1/p?skuId=90162",
+			"otherPlaces": ["Liverpool", "Sears", "Calvin Klein Perisur", "Calvin Klein Santa Fe", "Calvin Klein Satélite"],
+			"priority": false
+		},
+		{
+			"id": "perfume-ralph-lauren",
+			"name": "Eau de parfum Polo Ralph Lauren Ralph's Club para hombre",
+			"description": "Los ingredientes de origen natural, producidos artesanalmente para Ralph Lauren con la máxima calidad, dejan una estela persistente que te llevará hasta la noche.",
+			"price": 3550,
+			"image": "https://ss701.liverpool.com.mx/xl/1127310421.jpg",
+			"link": "https://www.liverpool.com.mx/tienda/pdp/eau-de-parfum-polo-ralph-lauren-ralph's-club-para-hombre/1127309501",
+			"otherPlaces": ["Palacio de Hierro", "Sears"],
+			"priority": false
+		},
+		{
+			"id": "tarjeta-amazon",
+			"name": "Tarjeta de regalo Amazon",
+			"description": "Tarjeta de regalo de Amazon para comprarme libros.",
+			"price": 500,
+			"image": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/31x451MtRuL.jpg",
+			"link": "https://a.co/d/0guWemmB",
+			"otherPlaces": ["Liverpool", "Sears", "Palacio de Hierro", "Sanborns"],
+			"priority": false
+		},
+		{
+			"id": "sabanas-amazon",
+			"name": "Sábanas de microfibra",
+			"description": "Juego de sábanas de alta calidad disponibles en Amazon, perfectas para una noche de sueño confortable.",
+			"price": 260,
+			"image": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61I0wbY1FUL._AC_SL1500_.jpg",
+			"link": "https://a.co/d/0b7mMStL",
+			"otherPlaces": ["Walmart", "Liverpool", "Sears", "Palacio de Hierro", "Sanborns"],
+			"priority": false
+		},
+		{
+			"id": "delantal-parrillero",
+			"name": "Delantal parrillero",
+			"description": "Delantal de alta calidad, ideal para parrilladas y cocina al aire libre.",
+			"price": 349,
+			"image": "https://m.media-amazon.com/images/I/611ddQXcwYL._AC_AIweblab1392912,T3_FMavif_SF553,879_PQ70_.jpg",
+			"link": "https://a.co/d/0g1TjV9y",
+			"otherPlaces": ["Walmart", "Liverpool", "Sears", "Palacio de Hierro", "Sanborns"],
+			"priority": false
+		},
+		{
+			"id": "curso-coreano",
+			"name": "Curso de coreano",
+			"description": "Curso en línea para aprender coreano impartida por el Centro de Educación Coreana en México.",
+			"price": 3000,
+			"image": "https://kecmx.net/wp-content/uploads/2025/04/Logotipo-Coreano-New.png",
+			"link": "https://kecmx.net/clases-de-coreano/",
+			"otherPlaces": ["Sólo aquí"],
+			"priority": false
+		}
+	]
+}

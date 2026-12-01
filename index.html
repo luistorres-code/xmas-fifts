@@ -1,198 +1,114 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="es">
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<title>Santa Claus is Coming to Town</title>
+		<title>Mis regalos de Navidad</title>
+		<meta name="description" content="Ustedes lo pidieron y aquí lo tienen: la lista de regalos que me gustaría para Navidad." />
+		<meta name="theme-color" content="#14204f" />
 		<link rel="icon" href="./img/favicon.ico" />
-		<link href="https://cdn.jsdelivr.net/gh/yesiamrocks/cssanimation.io@1.0.3/cssanimation.min.css" rel="stylesheet" />
-		<link rel="preconnect" href="https://fonts.googleapis.com" />
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-		<link rel="preconnect" href="https://fonts.googleapis.com" />
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-		<link href="https://fonts.googleapis.com/css2?family=Chewy&family=Parkinsans:wght@300..800&family=Poppins&display=swap" rel="stylesheet" />
-		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=arrow_forward" />
-		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=featured_seasonal_and_gifts" />
-		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
-		<link rel="stylesheet" href="./css/styles.css" />
-		<link rel="stylesheet" href="./css/snow.css" />
 
-		<!-- Open Graph Meta Tags -->
 		<meta property="og:title" content="Mis regalos de Navidad" />
-		<meta property="og:description" content="Ustedes lo pidieron y aquí lo tienen, es una lista de los regalos que me gustaría para Navidad." />
+		<meta property="og:description" content="Ustedes lo pidieron y aquí lo tienen: la lista de regalos que me gustaría para Navidad. ¡Abre las cajas para descubrirlos!" />
 		<meta property="og:image" content="https://raw.githubusercontent.com/luistorres-code/xmas-fifts/refs/heads/master/img/image.png" />
 		<meta property="og:url" content="https://luistorres-code.github.io/xmas-fifts/" />
 		<meta property="og:type" content="website" />
 		<meta property="og:site_name" content="Santa Claus viene a la ciudad" />
 		<meta property="og:locale" content="es_MX" />
+
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=Chewy&family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet" />
+		<link rel="stylesheet" href="./css/styles.css" />
 	</head>
 	<body>
-		<div class="tpl-snow">
-			<div></div>
-			<div></div>
-			<div></div>
-			<div></div>
-			<div></div>
-			<div></div>
-			<div></div>
-			<div></div>
-			<div></div>
-			<div></div>
-			<div></div>
-			<div></div>
-			<div></div>
-			<div></div>
-			<div></div>
-			<div></div>
-			<div></div>
-			<div></div>
-			<div></div>
-			<div></div>
-			<div></div>
-			<div></div>
-			<div></div>
-			<div></div>
-			<div></div>
-			<div></div>
-			<div></div>
-			<div></div>
-			<div></div>
-			<div></div>
-			<div></div>
-			<div></div>
-			<div></div>
-			<div></div>
-			<div></div>
-			<div></div>
-			<div></div>
-			<div></div>
-			<div></div>
-			<div></div>
-			<div></div>
-			<div></div>
-			<div></div>
-			<div></div>
-			<div></div>
-			<div></div>
-			<div></div>
-			<div></div>
-		</div>
-		<main id="welcomeMain" class="tracking-in-expand flex-column-all-h d-none">
-			<section class="container-content">
-				<header class="header-flex-column">
-					<h1>¡Hola!</h1>
-					<h3>Primero me gustaría saber quien me visita</h3>
-				</header>
-
-				<form id="welcomeForm">
-					<div class="form-floating">
-						<input type="text" id="nameInput" name="name" placeholder="Nombre" required />
-						<label for="name">Nombre</label>
-					</div>
-
-					<div class="form-floating">
-						<select id="genreInput" name="genre" required>
-							<option value="" selected disabled>Cómo te identificas?</option>
-							<option value="el">Él</option>
-							<option value="ella">Ella</option>
-							<option value="elle">Elle</option>
-							<option value="ellx">Ellx</option>
-						</select>
-						<label for="genre">Cómo te identificas</label>
-					</div>
-
-					<button type="submit">
-						<i class="bi bi-arrow-right"></i>
+		<header class="hero">
+			<div class="lights" id="lights" aria-hidden="true"></div>
+			<div class="hero__controls">
+				<button class="lights-toggle" id="lightsToggle" type="button" aria-pressed="true">
+					<span class="lights-toggle__icon" aria-hidden="true">💡</span>
+					<span>Luces</span>
+					<span class="lights-toggle__switch" aria-hidden="true"></span>
+				</button>
+				<div class="music" id="music">
+					<button class="music__toggle" id="musicToggle" type="button" aria-pressed="false">
+						<span class="music__disc" aria-hidden="true"></span>
+						<span class="music__label">Música</span>
 					</button>
-				</form>
+					<input class="music__volume" id="musicVolume" type="range" min="0" max="1" step="0.05" value="0.6" aria-label="Volumen" />
+					<audio id="song" src="./audio/santa-claus-is-coming.m4a" preload="none" loop></audio>
+				</div>
+			</div>
+			<canvas class="hero__sky" id="sky" aria-hidden="true"></canvas>
+			<button class="moon" id="moon" type="button" aria-label="Luna dormilona"></button>
+			<div class="santa" id="santa" aria-hidden="true"></div>
+
+			<div class="hero__inner">
+				<p class="hero__kicker" id="kicker">🎄 Navidad 🎄</p>
+				<h1 class="hero__title" id="siteTitle">La lista de Luis</h1>
+				<p class="hero__subtitle">Querido Santa, este año me intenté portar bien, así que espero que me traigas algunos de estos regalos.</p>
+
+				<div class="countdown" id="countdown" role="timer" aria-label="Cuenta regresiva para Nochebuena">
+					<div class="countdown__item"><span class="countdown__num" data-unit="days">--</span><span class="countdown__label">días</span></div>
+					<div class="countdown__item"><span class="countdown__num" data-unit="hours">--</span><span class="countdown__label">horas</span></div>
+					<div class="countdown__item"><span class="countdown__num" data-unit="minutes">--</span><span class="countdown__label">min</span></div>
+					<div class="countdown__item"><span class="countdown__num" data-unit="seconds">--</span><span class="countdown__label">seg</span></div>
+				</div>
+				<p class="countdown__caption" id="countdownCaption">para Nochebuena</p>
+				<p class="countdown__party" id="countdownParty" hidden>¡Feliz Navidad! 🎄</p>
+			</div>
+
+			<div class="hero__ground">
+				<div class="snowman" id="snowman" aria-hidden="true"></div>
+				<div class="garden" id="garden"></div>
+			</div>
+		</header>
+
+		<main class="main">
+			<section class="progress" aria-live="polite">
+				<p class="progress__text" id="progressText">Preparando los regalos…</p>
+				<div class="progress__bar" role="progressbar" id="progressBar" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" aria-label="Regalos abiertos">
+					<div class="progress__fill" id="progressFill"></div>
+				</div>
 			</section>
+
+			<section class="gifts" id="gifts" aria-label="Regalos">
+				<p class="gifts__status"><span class="gifts__status-icon">🎁</span>Envolviendo regalos…</p>
+			</section>
+
+			<button class="rewrap" id="rewrapBtn" type="button" hidden>🎀 Volver a envolver todo</button>
 		</main>
 
-		<main id="mainPage" class="flex-column-all-h d-none">
-			<section class="container-content">
-				<header class="header-flex-column">
-					<h1 id="welcomeMessage" class="welcome-title">Bienvenido {{ Usuario }}</h1>
-					<h3>He seleccionado regalos que me podrías dar en esta navidad, son sorpresa, así que ve dando click para revelarlos</h3>
-				</header>
-
-				<section class="gifts-container" id="giftsContainer">
-					<a href="#view=1">
-						<span class="material-symbols-outlined gift-icon"> featured_seasonal_and_gifts </span>
-					</a>
-
-					<a href="#view=2">
-						<img src="https://img.hollisterco.com/is/image/anf/KIC_322-4176-00210-200_model1.jpg" alt="Sudadera" />
-						<p>Sudadera</p>
-					</a>
-					<span class="material-symbols-outlined gift-icon"> featured_seasonal_and_gifts </span>
-					<span class="material-symbols-outlined gift-icon"> featured_seasonal_and_gifts </span>
-					<span class="material-symbols-outlined gift-icon"> featured_seasonal_and_gifts </span>
-					<span class="material-symbols-outlined gift-icon"> featured_seasonal_and_gifts </span>
-					<span class="material-symbols-outlined gift-icon"> featured_seasonal_and_gifts </span>
-				</section>
-			</section>
-		</main>
-
-		<main id="viewPage" class="flex-column d-none">
-			<section id="loaderContainer" class="flex-column-all-h d-none">
-				<article class="container-content">
-					<div class="loader"></div>
-				</article>
-			</section>
-			<section id="contentContainer" class="d-none">
-				<header class="nav-tab" id="navbarContainer">
-					<!-- <a href="#view=0" class="nav-item">
-						<i class="bi bi-arrow-left-circle"></i>
-					</a> -->
-
-					<a href="#home" class="nav-item-home">
-						<i class="bi bi-house"></i>
-					</a>
-
-					<!-- <a href="#view=0" class="nav-item link-disabled">
-						<i class="bi bi-arrow-right-circle"></i>
-					</a> -->
-				</header>
-
-				<section class="flex-rows p-2">
-					<article class="photo-container">
-						<img id="photoGift" src="https://img.hollisterco.com/is/image/anf/KIC_322-4176-00210-200_model1.jpg" alt="Sudadera" />
-					</article>
-					<article>
-						<p id="priceGift">$200</p>
-						<h2 id="nameGift">Sudadera</h2>
-						<p id="descriptionGift">Descripción de la sudadera</p>
-						<a href="#" target="_blank" id="linkGift">
-							<img src="./img/santa.png" alt="Santa" />
-							<span>Comprar justo ahora</span>
-						</a>
-
-						<section id="otherPlace">
-							<h3>¿Dónde más puedo encontrarlo?</h3>
-							<p>No te preocupes, aquí te doy una lista</p>
-							<ul>
-								<li>Plaza Satélite</li>
-								<li>Perisur</li>
-								<li>Antara</li>
-							</ul>
-						</section>
-
-						<p class="notice-label"><strong>Nota:</strong> Los precios que te muestro son los precios que tenían cuando los seleccioné, pueden variar.</p>
-					</article>
-				</section>
-			</section>
-		</main>
-
-		<footer>
-			<audio controls autoplay>
-				<source src="./utils/santa_claus_coming.mp3" type="audio/mpeg" />
-				Your browser does not support the audio element.
-			</audio>
+		<footer class="footer">
+			<p>Hecho con mucho papel de regalo 🎁 y mucho café ☕</p>
 		</footer>
 
-		<script type="text/javascript" src="https://cdn.jsdelivr.net/gh/yesiamrocks/cssanimation.io@1.0.3/letteranimation.min.js"></script>
-		<script src="./js/nodes.js"></script>
-		<script src="./js/gifts.js"></script>
-		<script src="./js/main.js"></script>
+		<div class="stage" id="stage" hidden></div>
+
+		<dialog class="dialog" id="giftDialog" aria-labelledby="dName">
+			<article class="dialog__card">
+				<button class="dialog__close" id="dClose" type="button" aria-label="Cerrar">✕</button>
+				<div class="dialog__media" id="dMedia">
+					<span class="badge badge--dialog" id="dBadge" hidden>⭐ ¡Me encantaría!</span>
+				</div>
+				<div class="dialog__body">
+					<p class="dialog__price" id="dPrice"></p>
+					<h2 class="dialog__name" id="dName"></h2>
+					<p class="dialog__desc" id="dDesc"></p>
+					<a class="btn-buy" id="dLink" href="#" target="_blank" rel="noopener noreferrer">
+						<span class="btn-buy__icon" aria-hidden="true">🎅</span>
+						<span>¡Cómpralo aquí!</span>
+					</a>
+					<section class="places" id="dPlaces">
+						<h3>¿Dónde más lo encuentro?</h3>
+						<ul class="chips" id="dPlacesList"></ul>
+					</section>
+					<p class="note"><strong>Nota:</strong> los precios son los que tenían cuando los elegí, pueden variar.</p>
+				</div>
+			</article>
+		</dialog>
+
+		<script defer src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+		<script type="module" src="./js/app.js"></script>
 	</body>
 </html>

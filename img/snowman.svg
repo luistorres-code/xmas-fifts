@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 124">
+	<!-- Al insertarse en la página sus estilos son globales: de ahí el prefijo snowman- -->
+	<style>
+		.snowman-ink { stroke: #1b1840; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+		.snowman-eye { transform-box: fill-box; transform-origin: center; animation: snowman-blink 4.5s infinite; }
+		@keyframes snowman-blink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.1); } }
+	</style>
+
+	<ellipse cx="50" cy="118" rx="30" ry="5" fill="#1b1840" opacity="0.15"/>
+
+	<path class="snowman-arm-l" d="M33 54 L12 64 M18 61 L13 55 M15 62 L9 63" fill="none" stroke="#6b4226" stroke-width="3" stroke-linecap="round"/>
+	<path class="snowman-arm-r" d="M67 54 L88 64 M82 61 L87 55 M85 62 L91 63" fill="none" stroke="#6b4226" stroke-width="3" stroke-linecap="round"/>
+
+	<circle cx="50" cy="92" r="26" fill="#fff" class="snowman-ink"/>
+	<circle cx="50" cy="56" r="19" fill="#fff" class="snowman-ink"/>
+	<circle cx="50" cy="51" r="2.2" fill="#1b1840"/>
+	<circle cx="50" cy="61" r="2.2" fill="#1b1840"/>
+	<circle cx="50" cy="86" r="2.4" fill="#1b1840"/>
+	<circle cx="50" cy="97" r="2.4" fill="#1b1840"/>
+
+	<circle cx="50" cy="26" r="16" fill="#fff" class="snowman-ink"/>
+	<ellipse cx="40" cy="31" rx="3.4" ry="2.1" fill="#ff8fab" opacity="0.8"/>
+	<ellipse cx="60" cy="31" rx="3.4" ry="2.1" fill="#ff8fab" opacity="0.8"/>
+	<g class="snowman-eye">
+		<circle cx="44" cy="25" r="2.7" fill="#1b1840"/>
+		<circle cx="43.1" cy="24" r="0.9" fill="#fff"/>
+	</g>
+	<g class="snowman-eye">
+		<circle cx="56" cy="25" r="2.7" fill="#1b1840"/>
+		<circle cx="55.1" cy="24" r="0.9" fill="#fff"/>
+	</g>
+	<path d="M50 28 L60 30 L50 31.8 Z" fill="#ff9e40" stroke="#1b1840" stroke-width="1.5" stroke-linejoin="round"/>
+	<path d="M46 34.5 Q50 37.5 54 34.5" fill="none" stroke="#1b1840" stroke-width="1.8" stroke-linecap="round"/>
+
+	<path d="M35 19 Q36 3 50 3 Q64 3 65 19 Z" fill="#2a9d8f" class="snowman-ink"/>
+	<rect x="33" y="16" width="34" height="6" rx="3" fill="#fff" class="snowman-ink"/>
+	<circle cx="50" cy="3" r="4" fill="#fff" class="snowman-ink"/>
+
+	<path d="M56 44 L60 62 L67 60 L62 43 Z" fill="#e63946" class="snowman-ink"/>
+	<path d="M35 38 Q50 46 65 38 L66 44 Q50 52 34 44 Z" fill="#e63946" class="snowman-ink"/>
+</svg>
