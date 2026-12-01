@@ -23,53 +23,46 @@
 	</head>
 	<body>
 		<header class="hero">
-			<div class="lights" id="lights" aria-hidden="true"></div>
-			<div class="hero__controls">
-				<button class="lights-toggle" id="lightsToggle" type="button" aria-pressed="true">
-					<span class="lights-toggle__icon" aria-hidden="true">💡</span>
-					<span>Luces</span>
-					<span class="lights-toggle__switch" aria-hidden="true"></span>
-				</button>
-				<div class="music" id="music">
+			<menu class="controls" aria-label="Ambiente">
+				<li>
+					<button class="lights-toggle" id="lightsToggle" type="button" aria-pressed="true">
+						<span class="lights-toggle__icon" aria-hidden="true">💡</span>
+						<span>Luces</span>
+						<span class="lights-toggle__switch" aria-hidden="true"></span>
+					</button>
+				</li>
+				<li class="music" id="music">
 					<button class="music__toggle" id="musicToggle" type="button" aria-pressed="false">
 						<span class="music__disc" aria-hidden="true"></span>
 						<span class="music__label">Música</span>
 					</button>
 					<input class="music__volume" id="musicVolume" type="range" min="0" max="1" step="0.05" value="0.6" aria-label="Volumen" />
 					<audio id="song" src="./audio/santa-claus-is-coming.m4a" preload="none" loop></audio>
-				</div>
-			</div>
-			<canvas class="hero__sky" id="sky" aria-hidden="true"></canvas>
-			<button class="moon" id="moon" type="button" aria-label="Luna dormilona"></button>
-			<div class="santa" id="santa" aria-hidden="true"></div>
+				</li>
+			</menu>
 
-			<div class="hero__inner">
+			<button class="moon" id="moon" type="button" aria-label="Luna dormilona"></button>
+
+			<hgroup class="hero__heading">
 				<p class="hero__kicker" id="kicker">🎄 Navidad 🎄</p>
 				<h1 class="hero__title" id="siteTitle">La lista de Luis</h1>
-				<p class="hero__subtitle">Querido Santa, este año me intenté portar bien, así que espero que me traigas algunos de estos regalos.</p>
+				<p class="hero__subtitle">Este año me intenté portar bien, así que espero que me traigas algunos de estos regalos.</p>
+			</hgroup>
 
-				<div class="countdown" id="countdown" role="timer" aria-label="Cuenta regresiva para Nochebuena">
-					<div class="countdown__item"><span class="countdown__num" data-unit="days">--</span><span class="countdown__label">días</span></div>
-					<div class="countdown__item"><span class="countdown__num" data-unit="hours">--</span><span class="countdown__label">horas</span></div>
-					<div class="countdown__item"><span class="countdown__num" data-unit="minutes">--</span><span class="countdown__label">min</span></div>
-					<div class="countdown__item"><span class="countdown__num" data-unit="seconds">--</span><span class="countdown__label">seg</span></div>
-				</div>
-				<p class="countdown__caption" id="countdownCaption">para Nochebuena</p>
-				<p class="countdown__party" id="countdownParty" hidden>¡Feliz Navidad! 🎄</p>
-			</div>
-
-			<div class="hero__ground">
-				<div class="snowman" id="snowman" aria-hidden="true"></div>
-				<div class="garden" id="garden"></div>
-			</div>
+			<p class="countdown" id="countdown" role="timer" aria-label="Cuenta regresiva para Nochebuena">
+				<span class="countdown__item"><span class="countdown__num" data-unit="days">--</span><span class="countdown__label">días</span></span>
+				<span class="countdown__item"><span class="countdown__num" data-unit="hours">--</span><span class="countdown__label">horas</span></span>
+				<span class="countdown__item"><span class="countdown__num" data-unit="minutes">--</span><span class="countdown__label">min</span></span>
+				<span class="countdown__item"><span class="countdown__num" data-unit="seconds">--</span><span class="countdown__label">seg</span></span>
+			</p>
+			<p class="countdown__caption" id="countdownCaption">para Nochebuena</p>
+			<p class="countdown__party" id="countdownParty" hidden>¡Feliz Navidad! 🎄</p>
 		</header>
 
 		<main class="main">
 			<section class="progress" aria-live="polite">
 				<p class="progress__text" id="progressText">Preparando los regalos…</p>
-				<div class="progress__bar" role="progressbar" id="progressBar" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" aria-label="Regalos abiertos">
-					<div class="progress__fill" id="progressFill"></div>
-				</div>
+				<progress class="progress__bar" id="progressBar" max="1" value="0" aria-label="Regalos abiertos"></progress>
 			</section>
 
 			<section class="gifts" id="gifts" aria-label="Regalos">
@@ -83,15 +76,13 @@
 			<p>Hecho con mucho papel de regalo 🎁 y mucho café ☕</p>
 		</footer>
 
-		<div class="stage" id="stage" hidden></div>
-
 		<dialog class="dialog" id="giftDialog" aria-labelledby="dName">
 			<article class="dialog__card">
 				<button class="dialog__close" id="dClose" type="button" aria-label="Cerrar">✕</button>
-				<div class="dialog__media" id="dMedia">
+				<figure class="dialog__media" id="dMedia">
 					<span class="badge badge--dialog" id="dBadge" hidden>⭐ ¡Me encantaría!</span>
-				</div>
-				<div class="dialog__body">
+				</figure>
+				<section class="dialog__body">
 					<p class="dialog__price" id="dPrice"></p>
 					<h2 class="dialog__name" id="dName"></h2>
 					<p class="dialog__desc" id="dDesc"></p>
@@ -104,11 +95,11 @@
 						<ul class="chips" id="dPlacesList"></ul>
 					</section>
 					<p class="note"><strong>Nota:</strong> los precios son los que tenían cuando los elegí, pueden variar.</p>
-				</div>
+				</section>
 			</article>
 		</dialog>
 
 		<script defer src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
-		<script type="module" src="./js/app.js"></script>
+		<script type="module" src="./js/main.js"></script>
 	</body>
 </html>

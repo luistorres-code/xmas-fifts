@@ -57,11 +57,41 @@ html.no-scroll body {
 }
 
 .hero {
+	--ground: clamp(100px, 15vw, 210px);
 	position: relative;
 	overflow: hidden;
+	padding: 92px 16px calc(var(--ground) + 16px);
 	text-align: center;
 	color: var(--cream);
-	background: radial-gradient(ellipse 120% 80% at 50% 0%, var(--night-1) 0%, var(--night-2) 55%, var(--night-3) 100%);
+	/* hills.svg usa preserveAspectRatio="none": se estira sin recortarse */
+	background:
+		url("../img/hills.svg") left bottom / 100% var(--ground) no-repeat,
+		radial-gradient(ellipse 120% 80% at 50% 0%, var(--night-1) 0%, var(--night-2) 55%, var(--night-3) 100%);
+}
+
+.hero > :is(.hero__heading, .countdown, .countdown__caption, .countdown__party) {
+	position: relative;
+	z-index: 2;
+}
+
+.hero::before,
+.hero::after {
+	content: "";
+	position: absolute;
+	bottom: calc(var(--ground) * 0.46);
+	z-index: 0;
+	width: clamp(72px, 9vw, 130px);
+	aspect-ratio: 132 / 120;
+	background: url("../img/trees.svg") center bottom / contain no-repeat;
+}
+
+.hero::before {
+	left: 13%;
+}
+
+.hero::after {
+	right: 11%;
+	transform: scaleX(-1);
 }
 
 .moon {
@@ -238,15 +268,9 @@ html.no-scroll body {
 	pointer-events: none;
 }
 
-.garden {
-	position: absolute;
-	inset: 0;
-	z-index: 2;
-	pointer-events: none;
-}
-
 .garden-item {
 	position: absolute;
+	z-index: 1;
 	translate: -50% 0;
 	transform-origin: 50% 100%;
 }
@@ -338,7 +362,7 @@ html.no-scroll body {
 .snowman {
 	position: absolute;
 	left: 29%;
-	bottom: 20%;
+	bottom: calc(var(--ground) * 0.2);
 	z-index: 1;
 	width: clamp(42px, 5vw, 70px);
 	pointer-events: none;
@@ -478,7 +502,7 @@ html.no-scroll body {
 	animation-duration: 2.7s;
 }
 
-/* --n lo pone app.js para encender/apagar en cascada */
+/* --n lo pone lights.js para encender/apagar en cascada */
 .bulb::after {
 	transition: filter 0.3s, box-shadow 0.3s;
 	transition-delay: calc(var(--n, 0) * 25ms);
@@ -494,7 +518,7 @@ html.no-scroll body {
 	--beat: var(--beat-high, 0.5);
 }
 
-/* --beat-low/mid/high los calcula app.js del análisis de la canción */
+/* --beat-low/mid/high los calcula music.js del análisis de la canción */
 .beat-on .bulb::after {
 	opacity: calc(0.3 + var(--beat) * 0.7);
 	box-shadow: 0 0 calc(4px + var(--beat) * 18px) calc(var(--beat) * 7px) var(--c);
@@ -509,8 +533,8 @@ html.no-scroll body {
 	filter: saturate(0.2) brightness(0.45);
 }
 
-.lights-off .hero__ground::before,
-.lights-off .hero__ground::after {
+.lights-off .hero::before,
+.lights-off .hero::after {
 	background-image: url("../img/trees.svg#off");
 }
 
@@ -521,7 +545,7 @@ html.no-scroll body {
 	animation: bulb-party 0.5s steps(1) infinite;
 }
 
-.hero__controls {
+.controls {
 	position: absolute;
 	top: 58px;
 	left: 16px;
@@ -530,6 +554,9 @@ html.no-scroll body {
 	flex-wrap: wrap;
 	align-items: center;
 	gap: 8px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
 }
 
 .lights-toggle,
@@ -762,7 +789,7 @@ html.no-scroll body {
 	z-index: 3;
 	width: clamp(130px, 17vw, 240px);
 	pointer-events: none;
-	transform: translateX(-120%); /* fuera de pantalla hasta que app.js lo mueve */
+	transform: translateX(-120%); /* fuera de pantalla hasta que santa.js lo mueve */
 	transform-origin: 25% 60%;
 }
 
@@ -839,14 +866,10 @@ html.no-scroll body {
 	transform: scale(1) rotate(3deg);
 }
 
-.hero__inner {
-	position: relative;
-	z-index: 2;
-	padding: 92px 16px 0;
-}
+
 
 @media (max-width: 600px) {
-	.hero__inner {
+	.hero {
 		padding-top: 112px;
 	}
 }
@@ -893,6 +916,7 @@ html.no-scroll body {
 }
 
 .countdown__item {
+	display: block;
 	width: 74px;
 	padding: 8px 0 6px;
 	color: var(--ink);
@@ -948,34 +972,6 @@ html.no-scroll body {
 	animation: party-bounce 1.2s var(--pop) infinite alternate;
 }
 
-.hero__ground {
-	position: relative;
-	z-index: 1;
-	height: clamp(100px, 15vw, 210px);
-	margin-top: 18px;
-	margin-bottom: -2px;
-	/* hills.svg usa preserveAspectRatio="none": se estira sin recortarse */
-	background: url("../img/hills.svg") 0 0 / 100% 100% no-repeat;
-}
-
-.hero__ground::before,
-.hero__ground::after {
-	content: "";
-	position: absolute;
-	bottom: 46%;
-	width: clamp(72px, 9vw, 130px);
-	aspect-ratio: 132 / 120;
-	background: url("../img/trees.svg") center bottom / contain no-repeat;
-}
-
-.hero__ground::before {
-	left: 13%;
-}
-
-.hero__ground::after {
-	right: 11%;
-	transform: scaleX(-1);
-}
 
 .main {
 	position: relative;
@@ -997,19 +993,29 @@ html.no-scroll body {
 }
 
 .progress__bar {
+	display: block;
+	width: 100%;
 	height: 20px;
 	overflow: hidden;
 	background: #fff;
 	border: 3px solid var(--ink);
 	border-radius: 999px;
 	box-shadow: 3px 3px 0 var(--ink);
+	-webkit-appearance: none;
+	appearance: none;
 }
 
-.progress__fill {
-	width: 0;
-	height: 100%;
+.progress__bar::-webkit-progress-bar {
+	background: #fff;
+}
+
+.progress__bar::-webkit-progress-value {
 	background: repeating-linear-gradient(-45deg, var(--red) 0 12px, #fff 12px 24px);
 	transition: width 0.7s var(--pop);
+}
+
+.progress__bar::-moz-progress-bar {
+	background: repeating-linear-gradient(-45deg, var(--red) 0 12px, #fff 12px 24px);
 }
 
 .gifts {
@@ -1070,11 +1076,11 @@ html.no-scroll body {
 	border-radius: 20px;
 	cursor: pointer;
 	-webkit-tap-highlight-color: transparent;
-	/* --i lo pone app.js (posición % 8) */
+	/* --i lo pone gifts.js (posición % 8) */
 	animation: tile-in 0.55s var(--pop) calc(var(--i, 0) * 60ms) both;
 }
 
-/* app.js copia estas variables al escenario de apertura (THEME_VARS) */
+/* opening.js copia estas variables al escenario de apertura (THEME_VARS) */
 .gift:nth-child(7n + 1) {
 	--box: #e63946;
 	--ribbon: #ffd166;
@@ -1892,6 +1898,7 @@ html.no-scroll body {
 
 .dialog__media {
 	position: relative;
+	margin: 0;
 	display: flex;
 	align-items: center;
 	justify-content: center;
