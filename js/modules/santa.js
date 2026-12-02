@@ -1,9 +1,11 @@
-import { $, el, emit, loadSvg, reduceMotion, sleep } from "./utils.js";
+import { isCatFound } from "./cat.js";
+import { $, el, emit, listen, loadSvg, reduceMotion, sleep } from "./utils.js";
 
 const SANTA_SVG_URL = "./img/santa.svg";
 const MESSAGES = ["¡Jo, jo, jo!", "¡Feliz Navidad!", "¿Ya abriste uno?", "¡Pórtate bien!"];
 const TIMING = { firstDelay: 2500, enter: 3000, wave: 3800, exit: 3200, rest: 15000 };
 const CLOSE_UP = 1.3;
+const STOWAWAY_CHANCE = 1 / 3;
 
 let enqueuePass = null;
 
@@ -33,14 +35,20 @@ export async function initSanta() {
 		if (Date.now() - lastDrop < 500) return;
 		lastDrop = Date.now();
 		const r = sprite.getBoundingClientRect();
-		// El costal está en el 13% / 45% del dibujo. Volando, el regalo sale con su impulso;
-		// detenido, cae detrás del trineo para que no quede tapado.
-		emit("santa:drop", { x: r.left + r.width * 0.13, y: r.top + r.height * 0.45, vx: still ? -r.width * 0.22 : r.width * 0.6 });
+		if (santa.classList.contains("has-cat")) {
+			santa.classList.remove("has-cat");
+			emit("cat:jump", { x: r.left + r.width * 0.13, y: r.top + r.height * 0.25 });
+		} else {
+			// El costal está en el 13% / 45% del dibujo. Volando, el regalo sale con su impulso;
+			// detenido, cae detrás del trineo para que no quede tapado.
+			emit("santa:drop", { x: r.left + r.width * 0.13, y: r.top + r.height * 0.45, vx: still ? -r.width * 0.22 : r.width * 0.6 });
+		}
 		santa.classList.remove("is-bumped");
 		void santa.offsetWidth;
 		santa.classList.add("is-bumped");
 	});
 	santa.addEventListener("animationend", (e) => e.animationName === "santa-bump" && santa.classList.remove("is-bumped"));
+	listen("cat:found", () => santa.classList.remove("has-cat"));
 
 	let heroVisible = true;
 	new IntersectionObserver(([entry]) => (heroVisible = entry.isIntersecting)).observe(hero);
@@ -74,6 +82,7 @@ export async function initSanta() {
 	};
 
 	const flyBy = async (message, waveMs = TIMING.wave) => {
+		santa.classList.toggle("has-cat", !isCatFound() && Math.random() < STOWAWAY_CHANCE);
 		bubble.textContent = message; // antes de medir: el alto del globo define dónde se detiene
 		const p = stopPoint();
 

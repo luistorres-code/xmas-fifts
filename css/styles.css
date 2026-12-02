@@ -58,7 +58,10 @@ html.no-scroll body {
 
 .hero {
 	--ground: clamp(100px, 15vw, 210px);
+	--tree: clamp(72px, 9vw, 130px);
 	position: relative;
+	/* contexto propio: el gatito escondido va con z-index -1, detrás de los árboles pero sobre el fondo */
+	isolation: isolate;
 	overflow: hidden;
 	padding: 92px 16px calc(var(--ground) + 16px);
 	text-align: center;
@@ -80,8 +83,9 @@ html.no-scroll body {
 	position: absolute;
 	bottom: calc(var(--ground) * 0.46);
 	z-index: 0;
-	width: clamp(72px, 9vw, 130px);
+	width: var(--tree);
 	aspect-ratio: 132 / 120;
+	pointer-events: none;
 	background: url("../img/trees.svg") center bottom / contain no-repeat;
 }
 
@@ -780,6 +784,142 @@ html.no-scroll body {
 
 .music-on .snowman:not(.is-waving):not(.is-celebrating) svg {
 	animation: snowman-dance 0.5s ease-in-out infinite alternate;
+}
+
+.santa.has-cat .santa-cat {
+	display: inline;
+}
+
+.cat {
+	position: absolute;
+	left: calc(13% + var(--tree) * 0.35);
+	bottom: calc(var(--ground) * 0.46 + var(--tree) * 0.16);
+	z-index: -1;
+	width: calc(var(--tree) * 0.46);
+	padding: 0;
+	background: none;
+	border: 0;
+	cursor: pointer;
+	translate: -50% 0;
+	visibility: hidden;
+}
+
+.cat svg {
+	display: block;
+	width: 100%;
+	height: auto;
+	overflow: visible;
+	transform-origin: 50% 100%;
+}
+
+.cat:focus-visible {
+	outline: 3px dashed var(--gold);
+	outline-offset: 4px;
+	border-radius: 8px;
+}
+
+.cat.is-peeking {
+	visibility: visible;
+	animation: cat-peek 3s ease-in-out forwards;
+}
+
+.cat.is-out {
+	left: 72%;
+	bottom: calc(var(--ground) * 0.06);
+	z-index: 1;
+	width: clamp(36px, 4vw, 56px);
+	visibility: visible;
+}
+
+.cat.is-out.is-away {
+	visibility: hidden;
+}
+
+.cat.is-stretching svg {
+	animation: cat-stretch 0.7s ease-in-out;
+}
+
+@media (max-width: 600px) {
+	.cat.is-out {
+		left: 87%;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.cat.is-peeking {
+		animation: none;
+		transform: translateX(-62%);
+	}
+}
+
+.cat__bubble {
+	position: absolute;
+	left: 62%;
+	bottom: 88%;
+	padding: 3px 10px;
+	font-family: "Chewy", cursive;
+	font-size: 0.95rem;
+	white-space: nowrap;
+	color: var(--ink);
+	background: #fff;
+	border: 3px solid var(--ink);
+	border-radius: 14px;
+	box-shadow: 2px 2px 0 var(--ink);
+	opacity: 0;
+	pointer-events: none;
+	transform: scale(0.3);
+	transform-origin: 0 100%;
+	transition: opacity 0.2s, transform 0.35s var(--pop);
+}
+
+.cat__bubble::after {
+	content: "";
+	position: absolute;
+	left: 8px;
+	bottom: -8px;
+	width: 11px;
+	height: 11px;
+	background: #fff;
+	border-right: 3px solid var(--ink);
+	border-bottom: 3px solid var(--ink);
+	transform: rotate(45deg);
+}
+
+.cat.is-talking .cat__bubble {
+	opacity: 1;
+	transform: scale(1) rotate(-4deg);
+}
+
+.moon__cat {
+	position: absolute;
+	left: 0.04em;
+	bottom: 0.7em;
+	display: none;
+	width: 0.64em;
+	pointer-events: none;
+}
+
+.moon__cat svg {
+	display: block;
+	width: 100%;
+	height: auto;
+	overflow: visible;
+}
+
+.moon.has-cat .moon__cat {
+	display: block;
+}
+
+.moon__cat .cat-sit {
+	display: none;
+}
+
+.moon__cat .cat-sleep {
+	display: inline;
+}
+
+.moon.is-blushing .moon__cat svg {
+	animation: cat-wiggle 0.35s ease-in-out 2;
 }
 
 .santa {
@@ -2256,6 +2396,32 @@ html.no-scroll body {
 	}
 	100% {
 		transform: none;
+	}
+}
+
+@keyframes cat-peek {
+	0%,
+	100% {
+		transform: translateX(0);
+	}
+	18%,
+	82% {
+		transform: translateX(-62%) rotate(-8deg);
+	}
+}
+
+@keyframes cat-stretch {
+	30% {
+		transform: scale(1.15, 0.85);
+	}
+	60% {
+		transform: translateY(-6%) scale(0.92, 1.12);
+	}
+}
+
+@keyframes cat-wiggle {
+	50% {
+		transform: rotate(-8deg);
 	}
 }
 
